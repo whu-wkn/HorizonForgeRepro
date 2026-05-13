@@ -1,0 +1,9 @@
+[project]
+name = "horizonforge_repro"
+version = "0.1.0"
+description = "HorizonForge repro (open-source modules integration)"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

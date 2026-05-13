@@ -1,0 +1,44 @@
+.git
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Large generated artifacts and datasets
+work_dirs/
+logs/
+outputs/
+wandb/
+data/
+datasets/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.h5
+*.hdf5
+*.pickle
+*.pkl
+*.tfrecord
+*.tar
+*.tar.gz
+*.zip
+
+# Third-party upstream code is intentionally not vendored into the lightweight repo
+third_party/
+
+# Local temp files
+tmp/
+tmp_*/

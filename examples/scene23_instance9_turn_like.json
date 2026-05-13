@@ -1,0 +1,10 @@
+[
+  {
+    "instance_id": 9,
+    "frame_start": 0,
+    "frame_end": -1,
+    "offset_xyz": [0.0, -1.0, 0.0],
+    "offset_heading_deg": 30.0,
+    "set_visible": true
+  }
+]

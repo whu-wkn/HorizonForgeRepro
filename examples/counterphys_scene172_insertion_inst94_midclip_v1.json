@@ -1,0 +1,34 @@
+{
+  "traj_type": "front_center_interp",
+  "target_frames": 60,
+  "fps": 24,
+  "anchor_instance_id": 94,
+  "target_reference_mode": "anchor_per_frame_yaw_only",
+  "target_smooth_window": 3,
+  "target_heading_window": 3,
+  "insert_world_offset": [0.0, 0.0, 0.0],
+  "neighbor_top_k": 6,
+  "interaction_radius_m": 12.0,
+  "max_neighbor_slowdown": 0.7,
+  "neighbor_safe_distance_m": 4.5,
+  "neighbor_release_distance_m": 5.5,
+  "neighbor_resume_speedup": 1.35,
+  "sparse_waypoints": [
+    {
+      "frame": 0,
+      "local_offset_xyz": [-8.0, -2.5, 0.0]
+    },
+    {
+      "frame": 18,
+      "local_offset_xyz": [-6.0, -1.5, 0.0]
+    },
+    {
+      "frame": 38,
+      "local_offset_xyz": [-3.0, 0.0, 0.0]
+    },
+    {
+      "frame": 59,
+      "local_offset_xyz": [-0.5, 1.8, 0.0]
+    }
+  ]
+}

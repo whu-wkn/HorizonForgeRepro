@@ -1,0 +1,111 @@
+{
+  "out_dir": "work_dirs/counterphys_benchmark_scene23_v1",
+  "defaults": {
+    "drivestudio_dir": "third_party/drivestudio",
+    "data_root": "third_party/drivestudio/data/waymo/processed/training",
+    "ckpt": "work_dirs/official_omnire/scene23_full_30k_v2/checkpoint_final.pth",
+    "mesh_path": "work_dirs/hunyuan_instance144_highres_sam_texgen_v1/instance144_highres_sam_texgen.glb",
+    "texture_image_path": "",
+    "traj_type": "front_center_interp",
+    "target_frames": 60,
+    "fps": 24,
+    "traj_slice_start": 0,
+    "traj_slice_end": -1,
+    "target_triangles": 120000,
+    "mesh_pre_rotate_xyz_deg": [90.0, 0.0, 0.0],
+    "mesh_yaw_offset_deg": 180.0,
+    "mesh_scale_mult": 1.0,
+    "mesh_scale_mode": "fit",
+    "depth_epsilon": 0.5,
+    "contact_band_height": 6,
+    "shadow_dx": 10,
+    "shadow_dy": 6,
+    "shadow_dilate": 6,
+    "shadow_blur": 8,
+    "shadow_strength": 0.28,
+    "edge_feather_radius": 3,
+    "harmonize_ring_inner": 2,
+    "harmonize_ring_outer": 16,
+    "harmonize_strength": 0.45,
+    "forecast_force_cpu": 0
+  },
+  "cases": [
+    {
+      "case_id": "scene23_straight_yneg2",
+      "protocol_json": "examples/counterphys_scene23_insertion_sparse_control.json"
+    },
+    {
+      "case_id": "scene23_straight_casea_yneg5",
+      "protocol_json": "examples/counterphys_scene23_insertion_sparse_control_casea_yneg5.json"
+    },
+    {
+      "case_id": "scene23_turn_left_midclip",
+      "protocol_json": "examples/counterphys_scene23_insertion_turn_left_rule.json",
+      "novel_target_frames": 199,
+      "traj_slice_start": 50,
+      "traj_slice_end": 110
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "rule",
+      "kind": "rule"
+    },
+    {
+      "variant_id": "target_only",
+      "kind": "rule",
+      "render_disable_forecast_neighbors": true
+    },
+    {
+      "variant_id": "learned_mlp",
+      "kind": "learned_mlp",
+      "response_ckpt": "work_dirs/counterphys_response_scene23_full_v1/best_response.pt",
+      "device": "cuda",
+      "safe_distance_m": 4.5
+    },
+    {
+      "variant_id": "wayformer_response",
+      "kind": "wayformer_response",
+      "response_ckpt": "work_dirs/counterphys_wayformer_scene23_v1/best_wayformer_response.pt",
+      "device": "cuda",
+      "safe_distance_m": 4.5
+    },
+    {
+      "variant_id": "wayformer_official_heading",
+      "kind": "wayformer_official",
+      "response_ckpt": "work_dirs/counterphys_wayformer_official_scene23_v1/best_wayformer_official.pt",
+      "device": "cuda",
+      "safe_distance_m": 4.5,
+      "neighbor_yaw_policy": "heading",
+      "tail_policy": "original_delta",
+      "max_step_m": 5.0
+    },
+    {
+      "variant_id": "joint_scene_model",
+      "kind": "joint_scene_model",
+      "response_ckpt": "work_dirs/counterphys_joint_scene_model_v1/best_joint_scene_model.pt",
+      "device": "cuda",
+      "safe_distance_m": 4.5
+    },
+    {
+      "variant_id": "joint_scene_model_gated",
+      "kind": "joint_scene_model",
+      "response_ckpt": "work_dirs/counterphys_joint_scene_model_v1/best_joint_scene_model.pt",
+      "selector_ckpt": "work_dirs/counterphys_affected_agent_selector_validation_split/best_affected_agent_selector.pt",
+      "selector_threshold": 0.5,
+      "selector_topk": 2,
+      "selector_force_at_least_one": true,
+      "device": "cuda",
+      "safe_distance_m": 4.5
+    },
+    {
+      "variant_id": "intersim_lite",
+      "kind": "intersim_lite",
+      "influence_distance_m": 12.0,
+      "brake_frames": 8,
+      "stop_margin_frames": 4,
+      "hold_frames": 12,
+      "resume_speedup": 1.35
+    }
+  ]
+}
